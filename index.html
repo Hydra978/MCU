@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Flux Temporel — Archives du MCU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#flux" class="brand">
+        <span class="brand-mark"></span>
+        <span>
+          <strong>TVA</strong>
+          <small>Archives temporelles</small>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#flux" class="nav-link active">Le flux</a>
+        <a href="#archives" class="nav-link">Les archives</a>
+      </nav>
+
+      <button type="button" id="motion" class="motion-control">
+        <span class="live-dot"></span>
+        <span id="motion-label">Flux animé</span>
+        <span class="motion-glyph">Ⅱ</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>Le Flux Temporel</h1>
+      </div>
+    </section>
+
+    <section id="flux" class="explorer">
+      <div class="toolbar">
+        <div class="filters">
+          <button type="button" data-filter="all" class="active">Tout le flux</button>
+          <button type="button" data-filter="infinity">Saga de l'Infini</button>
+          <button type="button" data-filter="multiverse">Saga du Multivers</button>
+          <button type="button" data-filter="branch"><span class="branch-symbol">⌁</span> Branches</button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon"></span>
+          <input type="search" id="search" placeholder="Titre, année, héros...">
+          <kbd>/</kbd>
+        </div>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="map">
+          <div class="map-header">
+            <h2>Carte temporelle</h2>
+            <p id="count" class="count">0 dossier</p>
+          </div>
+
+          <div id="map-frame" class="map-frame">
+            <canvas id="current"></canvas>
+            <div class="map-shade"></div>
+
+            <div id="viewport" class="viewport">
+              <div id="track" class="track"></div>
+            </div>
+
+            <div id="empty-map" class="empty-map" hidden>
+              <h3>Aucun dossier trouvé</h3>
+              <p>Essaie un autre titre ou personnage.</p>
+              <button type="button" id="reset" class="outline-button">Réinitialiser les filtres</button>
+            </div>
+             </div>
+
+          <div class="map-footer">
+            <div class="map-navigation">
+              <button type="button" id="previous" title="Dossier précédent">←</button>
+              <button type="button" id="next" title="Dossier suivant">→</button>
+            </div>
+
+            <div class="progress-control">
+              <input type="range" id="progress" min="0" max="1000" value="0">
+            </div>
+
+            <p id="map-help"><span>⟷</span> Glisse pour explorer</p>
+          </div>
+        </div>
+
+        <aside id="dossier" class="dossier">
+          <div class="dossier-art">
+            <div class="dossier-id">
+              <span id="dossier-id"></span>
+              <span id="dossier-group"></span>
+            </div>
+            <p id="dossier-date" class="dossier-date"></p>
+            <h2 id="dossier-title">Avengers</h2>
+          </div>
+
+          <div id="dossier-body" class="dossier-body">
+            <p id="dossier-meta" class="work-meta"></p>
+            <p id="dossier-summary" class="synopsis"></p>
+            <p class="dossier-label">Personnages clés</p>
+            <ul id="dossier-characters" class="characters"></ul>
+            <button type="button" id="open-file" class="open-file">
+              Ouvrir le dossier <span>↗</span>
+            </button>
+          </div>
+
+          <div id="dossier-empty" class="dossier-empty" hidden>
+            <p>Sélectionne un dossier dans le flux pour afficher sa fiche.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="legend">
+        <span><i></i> Ligne principale</span>
+        <span><i></i> Branche du multivers</span>
+        <span>Les dates indiquent l'époque du récit.</span>
+      </div>
+    </section>
+
+    <section id="archives" class="archives">
+      <div class="archive-heading">
+        <h2>Index des dossiers</h2>
+      </div>
+
+      <div id="archive-list" class="archive-list"></div>
+      <p id="archive-empty" class="archive-empty" hidden>Aucun dossier dans cette sélection.</p>
+    </section>
+
+    <noscript>
+      <p class="noscript">Faut activer javascipt sur le nav pour qu'il fonctionne.</p>
+    </noscript>
+
+    <footer class="site-footer">
+            <span>Univers Marvel · Archives temporelles</span>
+      <a href="#flux">Retour en haut ↑</a>
+    </footer>
+  </main>
+
+  <dialog id="file-dialog" class="file-dialog">
+    <div class="file-header">
+      <p id="file-id" class="eyebrow"></p>
+      <button type="button" id="close-dialog" title="Fermer">×</button>
+    </div>
+    <h2 id="file-title"></h2>
+    <p id="file-meta" class="work-meta"></p>
+    <h3>L'histoire</h3>
+    <p id="file-summary"></p>
+    <h3>Personnages clés</h3>
+    <ul id="file-characters" class="characters"></ul>
+    <details id="file-spoilers">
+      <summary>Pourquoi c'est important dans le MCU <span>RÉVÉLATIONS</span></summary>
+      <p id="file-impact"></p>
+    </details>
+  </dialog>
+
+    <script src="chronologie.js"></script>
+  <script src="flux.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
